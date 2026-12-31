@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+body{background:#f2f5fa;margin:0;font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#162343}
+button{font:inherit;cursor:pointer;border:0}
+button:disabled{opacity:.6}
+[data-key]{cursor:pointer;transition:box-shadow .16s,background-color .16s}
+.row[data-key]:hover{box-shadow:0 4px 20px #254eaa1a}
+.btn[data-key]:hover{filter:brightness(.97)}
+:focus-visible{outline:3px solid #7395ff;outline-offset:2px}
+#tip{position:fixed;z-index:15;top:12%;left:50%;transform:translateX(-50%);background:#19284a;color:white;padding:13px 21px;border-radius:12px;pointer-events:none}
+#tip:empty{display:none}
+.overlay{position:fixed;inset:0;background:radial-gradient(circle at 25% 10%,#374eaf,#0e1d46 70%);display:grid;place-items:center;z-index:10}
+.login{background:white;border-radius:22px;width:min(400px,92%);box-shadow:0 15px 90px #09112380;padding:34px}
+.login .sub{margin:12px 0 22px;line-height:1.7}
+.login button{width:100%;margin-bottom:0}
+.toolrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toolrow button{font-size:13px;padding:9px 14px;border-radius:10px}
+.meta,.brand,.crumb,.sidefoot{display:none}
+.progress{display:block;height:4px;background:#eef2ff;border-radius:4px;margin:10px 0 0}
+.progress span{display:block;background:#4465e8;border-radius:4px;height:100%}
+@media(min-width:860px){
+ .shell{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start;margin:0 auto;padding:26px 4% 64px;max-width:1370px}
+ main{margin-left:223px}
+ .shell>*{grid-column:span 12;margin:0}
+ .nav{display:flex;align-items:stretch;flex-direction:column;justify-content:start;left:0;top:0;bottom:0;width:223px;padding:32px 18px;background:#101d40;color:#fff;box-shadow:none}
+ .brand{display:block;font-weight:800;font-size:23px;padding:0 12px 40px;letter-spacing:.6px}
+ .meta,.sidefoot{display:block;color:#afc1ec;font-size:12px;padding:0 12px 16px}
+ .sidefoot{margin-top:auto;line-height:2;white-space:pre-wrap}
+ .tab{display:flex;gap:18px;align-items:center;flex:none;color:#c3ceeb;padding:15px 18px;margin-bottom:6px;border:0;border-radius:11px;font-size:15px;letter-spacing:1px}
+ .tab:hover{background:#233561}
+ .tab.active{color:white;background:#395ce2}
+ .tab:before{content:attr(data-number);font:12px monospace;opacity:.85}
+ .top{padding-bottom:19px;border-bottom:1px solid #dde4f0;margin-bottom:5px}
+ .top .logo{display:none}
+ .crumb{display:block;font-size:21px;letter-spacing:.3px;font-weight:700}
+ .heading{margin:12px 0 1px}
+ .section{font-size:14px}
+ .row{grid-column:span 6;align-self:stretch;border:1px solid #e6ebf5;min-height:92px;padding:18px 20px}
+ .row .sub{margin-top:8px;font-size:13px}
+ .row .badge{margin-left:6px}
+ .home .hero{grid-column:span 7;min-height:214px;padding:30px}
+ .home .stats{grid-column:span 5;align-self:stretch;flex-direction:column;align-items:stretch;padding:12px 24px}
+ .home .stat{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;font-size:14px;border-left:0}
+ .home .stat+.stat{border-top:1px solid #edf0f8}
+ .num{font-size:25px;color:#244cc7}
+ .title{font-size:27px;margin:17px 0 23px}
+ .eye{font-size:12px}
+ .cta{padding:9px 20px}
+ .btn:not(.link){max-width:520px;width:100%;justify-self:center}
+ .field,.copy,.chips,.scene,.movie{width:100%;max-width:820px;justify-self:center}
+ .field .area{margin-bottom:0}
+ .movie{height:420px;background:#121e45}
+ .scene{padding:25px 0 30px}
+ .diagram{zoom:1.35}
+ .chips{justify-content:center;gap:10px}
+ .chip{padding:10px 18px}
+ .home .row{grid-column:span 6}
+ .desktopSearch{max-width:390px}
+ .heading+.row:last-child{grid-column:span 12}
+ .row[hidden]{display:none}
+ .formpage .row{grid-column:span 12}
+ .scene+.section{text-align:center}
+}
+@media(min-width:1200px){.home .row,.catalog .row{grid-column:span 4}}
+@media(max-width:859px){main{max-width:580px;margin:auto}.nav{max-width:580px;margin:auto}.desktopSearch{display:none}.top{flex-wrap:wrap;gap:10px}.toolrow{gap:5px}}
+
+.clock,.attachment,.distribution{border-radius:16px;background:white;padding:18px;margin:12px 0}
+.clock{position:sticky;top:0;background:#172e68;color:white;z-index:3}
+.remaining{font-weight:bold;font-size:20px}
+.sync{font-size:13px;color:#cedaff}
+.attachment img{display:block;max-width:100%;max-height:400px;margin:auto}
+.distribution{display:flex;align-items:end;justify-content:space-around;text-align:center;font-size:12px}
+.column{width:34px;background:#4566da;border-radius:6px;margin:8px auto}
+.bucket:first-child .column{background:#ee9054}

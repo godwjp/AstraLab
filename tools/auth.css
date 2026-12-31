@@ -1,0 +1,24 @@
+body:has(.auth) main{display:none}
+.auth{--accent:#3456d9;--base:#13255e;min-height:100vh;display:grid;place-items:center;padding:30px;background:radial-gradient(ellipse at top right,#dbe4ff,transparent 60%),#edf2fa}
+.auth.teacher{--accent:#057b79;--base:#0b3e53}
+.auth.admin{--accent:#6447bf;--base:#261f58}
+.access{display:grid;grid-template-columns:46% 54%;width:min(100%,980px);background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 24px 80px #172e701c}
+.intro{display:flex;flex-direction:column;padding:44px 40px;color:white;background:linear-gradient(142deg,var(--base),var(--accent));justify-content:center}
+.identity{font-size:24px;font-weight:750;margin-bottom:auto}
+.orb{width:92%;align-self:center;max-width:340px;display:block;margin:24px 0}
+.kicker{font-size:12px;letter-spacing:2px;color:#d5e5ff}
+.welcome{font-size:29px;font-weight:700;margin:12px 0}
+.desc{font-size:14px;line-height:1.75;color:#61708a}
+.intro .desc{color:#e0ebff}
+.formbox{padding:44px 54px;align-self:center}
+.roles{display:flex;background:#f2f5fa;border-radius:12px;padding:4px;margin-bottom:30px}
+.roles a{flex:1;text-align:center;font-size:14px;text-decoration:none;color:#536380;padding:10px 0;border-radius:9px}
+.roles .chosen{background:white;color:var(--accent);font-weight:bold;box-shadow:0 3px 9px #28409017}
+.inputLabel{display:block;margin:18px 0 0;font-size:14px;font-weight:600}
+.inputLabel input{padding:12px 14px;border-radius:10px;width:100%;border:1px solid #d6dfed;font-size:15px;font-family:inherit;margin-top:8px;min-height:46px}
+.inputLabel input:focus{outline:2px solid var(--accent)}
+.feedback{font-size:13px;color:#ac3634;min-height:24px;margin-top:12px}
+.feedback.ok{color:#08705e}
+.enter,.swap{display:block;text-align:center;width:100%;border-radius:12px;background:var(--accent);color:white;padding:14px;font-size:15px;letter-spacing:1px}
+.swap{color:var(--accent);background:white;font-size:14px;margin-top:6px;padding-bottom:0}
+@media(max-width:760px){.auth{padding:14px}.access{display:block;max-width:450px}.formbox{padding:24px}.intro{padding:20px 24px;position:relative}.intro .kicker,.intro .desc{display:none}.orb{position:absolute;right:10px;width:100px;margin:0}.identity{font-size:17px}.welcome{font-size:23px;margin:10px 0 0}.roles{margin-bottom:16px}}

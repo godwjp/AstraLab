@@ -1,0 +1,21 @@
+星轨实验室 AstraLab 3.3  |  实验教学辅助平台
+一、课堂演示（Windows 10/11 x64）
+先安装 Node.js 24 并加入 PATH。完整解压后双击“启动服务.cmd”，不要单独移动启动文件。保持服务窗口开启。
+若浏览器没有弹出，打开 http://127.0.0.1:38134/admin 。结束演示时在服务窗口按 Ctrl+C。
+新电脑首次使用先注册管理员，再注册教师和学生。管理员在注册审核中批准教师。
+学生、教师、管理员入口分别为 /student、/teacher、/admin，可用不同浏览器隔离登录。
+演示路线：审批教师 → 发布实验 → 学生预约签到 → 实验与报告 → 退回重交 → 评分。
+程序仅在本机监听。数据位于 %LOCALAPPDATA%\AstraLab33。同一Windows用户复用已有数据。
+本包不含账号库。备份、局域网 HTTPS 部署和复测方法见先读我.md。
+二、微信小程序“星轨实验助手”
+微信开发者工具导入含 project.config.json 的目录。此包清除了原项目绑定，不能直接连接原班级。
+请用自己的 AppID 替换 project.config.json 的 touristappid 和源码中的 YOUR_APPID。
+在 miniprogram/settings.js 填写自己的 cloudEnv，云开发模式下保持 apiBase 为空。
+创建仅云函数可访问的 astralab_private 集合。在 classroom/index.js 中将 YOUR_OWNER_HASH
+替换为服务端对字符串 astralab-owner: 与项目所有者 OpenID 拼接后计算出的 SHA-256 十六进制值。
+上传 classroom 并云端安装依赖，用所有者微信初始化管理员。lab 为旧版，labcheck 为独立验收用，
+正常部署不需要上传这两个目录。微信云库与网页 SQLite 独立。
+三、开发复测（在本目录打开命令提示符）
+node --test tools\accounts-test.cjs tools\upgrade-test.cjs
+node tools\cloud-smoke.cjs
+

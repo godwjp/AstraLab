@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星轨实验室 · AstraLab</title>
+<style>
+/*theme*/
+/*desktop*/
+</style>
+<main><div class="shell"></div></main><div role="status" id="tip"></div>
+<script>
+/*modules*/
+/*connect*/
+const root=document.querySelector('.shell'),tip=document.querySelector('#tip')
+let timer,countdown
+function add(parent,cls,text='',key='',tag='div'){
+ const el=document.createElement(tag);el.className=cls;el.textContent=text
+ if(key){el.dataset.key=key;el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>app.tap(key);el.onkeydown=e=>{if(e.key==='Enter')el.click()}}
+ parent.append(el);return el
+}
+function show({nodes,role,tab,tabs,page,uid,org,name,room,reset}){
+ clearInterval(countdown);const y=scrollY;root.replaceChildren()
+ const top=add(root,'top');add(top,'logo','◉　AstraLab');root.className='shell '+(!page&&tab===0?'home':!page&&[1,2].includes(tab)||page==='studio'||page==='analysis'?'catalog':'formpage')
+ add(top,'crumb',(org||'星轨实验室')+'　/　'+(tabs[tab]||'连接'))
+ const tools=add(top,'toolrow')
+ add(tools,'badge',(name||'')+' · '+(role||''))
+ if(online){
+  {const sync=add(tools,'soft','刷新数据','','button');sync.id='sync';sync.onclick=()=>app.tap('refresh')}
+  if(tab===4)add(tools,'soft','修改密码','','button').onclick=changePassword
+  add(tools,'soft','退出','','button').onclick=()=>post('/logout',{}).finally(endSession)
+ }
+ if(nodes.filter(n=>n.type==='row').length>6){
+  const filter=add(root,'area small desktopSearch','','','input')
+  filter.placeholder='在当前列表查找标题、姓名或状态'
+  filter.oninput=()=>root.querySelectorAll('.row').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(filter.value.trim().toLowerCase()))
+ }
+ nodes.forEach(n=>{
+  const {type:t,title:x,action:k,sub,items}=n
+  const box=add(root,t+' '+(n.style||''),'',t==='field'?'':k)
+  if(t==='clock'){
+   const label=add(box,'remaining'),sync=add(box,'sync','按截止前最后同步答案计分')
+   const tick=()=>{const sec=Math.max(0,Math.ceil((n.until-Date.now())/1000))
+    label.textContent='剩余时间　'+Math.floor(sec/60)+' : '+String(sec%60).padStart(2,'0')
+    if(!sec){sync.textContent='正在获取交卷结果';app.tap('refresh')}}
+   countdown=setInterval(tick,1000);if(n.until>Date.now())tick()
+  }else if(t==='attachment'){
+   const a=add(box,'',x+'　·　下载','','a');a.href=n.file.data;a.download=x
+   if(a.href.startsWith('data:image/'))add(box,'','','','img').src=n.file.data
+   if(a.href.startsWith('data:text/'))add(box,'copy',new TextDecoder().decode(Uint8Array.from(atob(n.file.data.split(',')[1]),c=>c.charCodeAt(0))))
+  }else if(t==='distribution'){
+   const max=Math.max(1,...n.dist.map(b=>b.count))
+   for(const b of n.dist){const z=add(box,'bucket');add(z,'',b.count+' 份');add(z,'column').style.height=(4+92*b.count/max)+'px';add(z,'',b.name)}
+  }else if(t==='hero'){
+   add(box,'planet','','','img').src='data:image/png;base64,ORBIT_DATA'
+   add(box,'eye',n.eyebrow);add(box,'title',x);add(box,'cta',sub)
+  }else if(t==='row'){
+   const left=add(box,'left',x);add(left,'sub',sub)
+   if(/^\d+%$/.test(n.tag))add(add(left,'progress'),'','','','span').style.width=n.tag
+   if(n.tag)add(box,'badge',n.tag)
+  }else if(t==='stats')items.forEach(([v,l])=>{const a=add(box,'stat');add(a,'num',v);a.append(l)})
+  else if(t==='chips')items.forEach(i=>add(box,'chip '+(i.on?'primary':''),i.label,i.action))
+  else if(t==='field'){
+   box.append(x);const el=add(box,'area '+(n.multi?'':'small'),'','',n.multi?'textarea':'input')
+   el.name=k;el.value=n.value;el.maxLength=n.limit;el.oninput=()=>app.input(k,el.value)
+  }else if(t==='scene'){
+   const board=add(box,'diagram')
+   n.parts.forEach(p=>add(board,p.kind,p.label).style.cssText=p.css);box.append(x)
+  }else if(t==='video'){const v=add(box,'movie','','','video');v.controls=true;v.src=videos[x]}
+  else box.textContent=x
+ })
+ const nav=add(root,'nav')
+ add(nav,'brand','◉　AstraLab')
+ add(nav,'meta','教学工作区　/　03')
+ tabs.forEach((x,i)=>add(nav,'tab '+(i===tab?'active':''),x,'tab:'+i).dataset.number='0'+(i+1))
+ add(nav,'sidefoot','星轨实验室　3.3\n'+role+'端 · 已登录')
+ scrollTo(0,reset?0:y)
+}
+const app=ui.client({show,reason:()=>prompt('请输入拒绝原因（申请人可见）'),
+ sync:msg=>{const el=document.querySelector('.sync');if(el)el.textContent=msg},
+ attach:cb=>{const el=document.createElement('input');el.type='file';el.accept='.jpg,.jpeg,.png,.pdf,.txt';el.onchange=()=>{
+  const file=el.files[0];if(!file)return
+  if(file.size>1048576||!['image/png','image/jpeg','application/pdf','text/plain'].includes(file.type))return alert('请选择 1 MB 以内的 PNG、JPEG、PDF 或 TXT')
+  const reader=new FileReader();reader.onload=()=>cb({name:file.name,data:reader.result});reader.readAsDataURL(file)
+ };el.click()},remote,server:true,
+ draft:(k,v)=>v===undefined?sessionStorage.getItem(ui.key+k):sessionStorage.setItem(ui.key+k,v),
+ upload:cb=>{const el=document.createElement('input');el.type='file';el.accept='.txt';el.onchange=async()=>{const file=el.files[0];if(!file)return;if(file.size>20000)return alert('文件请小于 20 KB');cb(await file.text())};el.click()},
+ export:s=>{const a=document.createElement('a');a.download='星轨成绩.csv';a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)},toast:t=>{tip.textContent=t;clearTimeout(timer);timer=setTimeout(()=>tip.textContent='',1500)}})
+launch()
+</script></html>

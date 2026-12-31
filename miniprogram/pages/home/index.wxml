@@ -1,0 +1,30 @@
+<view wx:if="{{!logged}}" class="shell">
+<view class="logo">◉　AstraLab</view>
+<view class="chips"><view wx:for="{{entries}}" wx:key="role" class="chip {{entry===item.role?'primary':''}}" data-role="{{item.role}}" bindtap="selectEntry">{{item.title}}端</view></view>
+<view class="heading">{{registering?'账号注册':'账号登录'}}</view>
+<input class="area small" placeholder="账号（3–24 位英文或数字等）" data-key="uid" bindinput="authInput" maxlength="24" value="{{userId}}"/>
+<input wx:if="{{registering}}" class="area small" placeholder="姓名" data-key="name" maxlength="24" bindinput="authInput"/>
+<input class="area small" password placeholder="密码（至少 10 个字符）" data-key="password" maxlength="128" bindinput="authInput" value="{{blank}}"/>
+<input wx:if="{{registering}}" class="area small" password placeholder="再次输入密码" data-key="confirm" maxlength="128" bindinput="authInput"/>
+<view class="copy" wx:if="{{authMsg}}">{{authMsg}}</view>
+<button class="btn primary" bindtap="authenticate" loading="{{loading}}">{{registering?'提交注册':'登录'}}</button>
+<view class="btn soft" bindtap="switchAuth">{{registering?'返回登录':'注册账号'}}</view>
+</view>
+<view wx:else class="shell">
+<view class="top"><view class="logo">◉　AstraLab</view><view class="badge">{{role}}　<text bindtap="signOut">退出</text></view></view>
+<block wx:for="{{nodes}}" wx:key="index">
+<view wx:if="{{item.type==='hero'}}" class="hero" bindtap="tap" data-key="{{item.action}}">
+<image class="planet" src="/assets/orbit.png" mode="aspectFit"/><view class="eye">{{item.eyebrow}}</view><view class="title">{{item.title}}</view><view class="cta">{{item.sub}}</view>
+</view>
+<view wx:elif="{{item.type==='stats'}}" class="stats"><view wx:for="{{item.items}}" wx:for-item="p" wx:key="index" class="stat"><view class="num">{{p[0]}}</view>{{p[1]}}</view></view>
+<view wx:elif="{{item.type==='row'}}" class="row" data-key="{{item.action}}" bindtap="tap"><view class="left">{{item.title}}<view class="sub">{{item.sub}}</view></view><view wx:if="{{item.tag}}" class="badge">{{item.tag}}</view></view>
+<view wx:elif="{{item.type==='field'}}" class="field">{{item.title}}
+<textarea wx:if="{{item.multi}}" class="area" value="{{item.value}}" maxlength="{{item.limit}}" data-key="{{item.action}}" bindinput="input"/>
+<input wx:else class="area small" value="{{item.value}}" maxlength="{{item.limit}}" data-key="{{item.action}}" bindinput="input"/></view>
+<view wx:elif="{{item.type==='chips'}}" class="chips"><view wx:for="{{item.items}}" wx:for-item="p" wx:key="action" class="chip {{p.on?'primary':''}}" bindtap="tap" data-key="{{p.action}}">{{p.label}}</view></view>
+<view wx:elif="{{item.type==='scene'}}" class="scene"><view class="diagram"><view wx:for="{{item.parts}}" wx:for-item="p" wx:key="index" class="{{p.kind}}" style="{{p.css}}">{{p.label}}</view></view>{{item.title}}</view>
+<video wx:elif="{{item.type==='video'}}" class="movie" src="{{item.title}}" controls/>
+<view wx:else class="{{item.type}} {{item.style}}" bindtap="tap" data-key="{{item.action}}">{{item.title}}</view>
+</block>
+<view class="nav"><view wx:for="{{tabs}}" wx:key="*this" class="tab {{index===tab?'active':''}}" bindtap="tap" data-key="tab:{{index}}">{{item}}</view></view>
+</view>

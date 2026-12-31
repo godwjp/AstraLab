@@ -1,0 +1,50 @@
+page{background:#f4f6fa}
+.shell{padding:8px 16px 105px;color:#162343;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.top,.row,.stats,.chips,.bars,.nav{display:flex;justify-content:space-between;align-items:center}
+.top{margin:6px 0 18px}
+.logo{font-weight:800;font-size:20px;color:#233cb0}
+.badge,.chip{font-size:12px;padding:5px 10px;background:#e8edff;color:#3454c5;border-radius:30px;flex:none;font-weight:600}
+.hero{background:linear-gradient(120deg,#15246f,#3448c7 63%,#5777ff);color:white;padding:23px 18px;overflow:hidden;position:relative;border-radius:22px;box-shadow:0 9px 22px #21339122}
+.planet{width:50%;height:100%;position:absolute;right:-4%;top:0;object-fit:contain}
+.eye,.title,.cta{position:relative}
+.eye{font-size:10px;color:#dae2ff;letter-spacing:1px}
+.title{font-weight:700;font-size:22px;max-width:65%;margin:12px 0 19px}
+.cta{display:inline-block;padding:7px 14px;color:#233db0;font-size:13px;background:white;border-radius:20px;font-weight:bold}
+.stats,.row,.copy,.chart,.area{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #10205506}
+.stat{text-align:center;flex:1;color:#65718b;font-size:12px}
+.stat+.stat{border-left:1px solid #e9edf5}
+.num{font-size:22px;color:#19274b;font-weight:700}
+.left{font-weight:600;flex:1;margin-right:8px}
+.sub{font-size:12px;color:#667493;margin-top:4px;font-weight:400}
+.heading{font-weight:700;font-size:19px;margin:22px 0 10px}
+.copy{white-space:pre-wrap;line-height:1.85;color:#364563}
+.field{font-size:14px;margin-top:14px;color:#49587b}
+.area{display:block;color:#162343;border:1px solid #d8dfed;width:100%;height:135px;padding:11px;box-sizing:border-box;font:inherit;margin-top:8px;border-radius:12px}
+.small{height:46px}
+.btn{padding:13px;border-radius:13px;margin:10px 0;font-weight:600;text-align:center}
+.soft,.chip{color:#3048a2;background:#e6ebfc}
+.primary,.chip.primary{background:#3454d8;color:white}
+.good{background:#d5f6ee;color:#006750}
+.bad{background:#fee4db;color:#a83720}
+.link{padding:0;text-align:left;color:#405ad1}
+.chips{margin:18px 0}
+.chart{text-align:center}
+.bars{height:135px;align-items:flex-end;margin-bottom:20px}
+.bar{width:16%;color:white;padding-top:6px;border-radius:9px}
+.movie{width:100%;height:195px;border-radius:15px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;padding:0 0 env(safe-area-inset-bottom);box-shadow:0 -3px 18px #1122440a;z-index:5}
+.tab{flex:1;text-align:center;padding:17px 0;color:#697692;font-size:14px;border-top:3px solid white}
+.active{color:#3454d8;border-color:#3454d8;font-weight:bold}
+.chips{flex-wrap:wrap;justify-content:flex-start;gap:7px}
+.chip{font-size:13px;padding:8px 12px;max-width:100%}
+.section{color:#3651a5;font-size:14px;font-weight:600;margin:18px 0 8px}
+.scene{background:#142452;color:#fff;padding:12px 0 20px;text-align:center;border-radius:20px;font-size:14px;overflow:auto}
+.diagram{position:relative;width:300px;height:202px;margin:auto}
+.edge,.vertex,.stick,.index,.weight{position:absolute;font-weight:600}
+.edge{height:2px;background:#8ea7ec;transform-origin:left center}
+.vertex,.index,.weight{transform:translate(-50%,-50%);border-radius:30px;padding:5px 9px}
+.weight{color:#ffde95;background:#142452;padding:1px 4px}
+.index{color:#a3b6ee;font-size:12px}
+.stick{border-radius:8px;transform:translateX(-50%);box-sizing:border-box;padding-top:6px;transition:height .18s,top .18s}
+.nav{padding-bottom:env(safe-area-inset-bottom)}
+
